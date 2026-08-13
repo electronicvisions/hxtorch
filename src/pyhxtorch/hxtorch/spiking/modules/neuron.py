@@ -492,41 +492,51 @@ class AELIF(Population):
         """
         def map_value(tensor, coord_map):
             inter_graph_hyper_edge_descriptors = experiment.mapped_topology\
-                .get_reference().get_reference()\
+                .get_reference().get_reference().get_reference()\
                 .inter_graph_hyper_edges_by_reference(self.descriptor)
             for inter_graph_hyper_edge_descriptor \
                     in inter_graph_hyper_edge_descriptors:
                 compatible_vertex_descriptor = experiment.mapped_topology\
-                    .get_reference().get_reference().links(
+                    .get_reference().get_reference().get_reference().links(
                         inter_graph_hyper_edge_descriptor)[0]
                 compatible_inter_graph_hyper_edge_descriptors = experiment\
-                    .mapped_topology.get_reference()\
+                    .mapped_topology.get_reference().get_reference()\
                     .inter_graph_hyper_edges_by_reference(
                         compatible_vertex_descriptor)
                 for compatible_inter_graph_hyper_edge_descriptor in \
                         compatible_inter_graph_hyper_edge_descriptors:
                     partitioned_vertex_descriptors = experiment\
-                        .mapped_topology.get_reference().links(
+                        .mapped_topology.get_reference().get_reference().links(
                             compatible_inter_graph_hyper_edge_descriptor)
                     assert len(partitioned_vertex_descriptors) == 1
-                    section = experiment.mapped_topology.get_reference().get(
-                        partitioned_vertex_descriptors[0])
-                    for section_mapping_descriptor in \
-                            experiment.mapped_topology\
-                            .inter_graph_hyper_edges_by_reference(
-                                partitioned_vertex_descriptors[0]):
-                        section_mapping = experiment.mapped_topology.get(
-                            section_mapping_descriptor)
-                        if isinstance(
-                                section_mapping,
-                                grenade.network.abstract.ChipMapping):
-                            continue
-                        for i, element in enumerate(
-                                section.get_shape().get_elements()):
-                            anchor = section_mapping.anchors[i]
-                            coord = halco.LogicalNeuronOnDLS(
-                                self._neuron_structure.compartments, anchor[1])
-                            tensor[element.value[0]] = coord_map[coord]
+                    partitioned_inter_graph_hyper_edge_descriptors = \
+                        experiment.mapped_topology.get_reference()\
+                        .inter_graph_hyper_edges_by_reference(
+                            partitioned_vertex_descriptors[0])
+                    for partitioned_inter_graph_hyper_edge_descriptor in \
+                            partitioned_inter_graph_hyper_edge_descriptors:
+                        chip_partitioned_vertex_descriptors = experiment\
+                            .mapped_topology.get_reference().links(
+                                partitioned_inter_graph_hyper_edge_descriptor)
+                        section = experiment.mapped_topology.get_reference()\
+                            .get(partitioned_vertex_descriptors[0])
+                        for section_mapping_descriptor in \
+                                experiment.mapped_topology\
+                                .inter_graph_hyper_edges_by_reference(
+                                    chip_partitioned_vertex_descriptors[0]):
+                            section_mapping = experiment.mapped_topology.get(
+                                section_mapping_descriptor)
+                            if isinstance(
+                                    section_mapping,
+                                    grenade.network.abstract.ChipMapping):
+                                continue
+                            for element in section.get_shape().get_elements():
+                                anchor = section_mapping.anchors[
+                                    element.value[0]]
+                                coord = halco.LogicalNeuronOnDLS(
+                                    self._neuron_structure.compartments,
+                                    anchor[1])
+                                tensor[element.value[0]] = coord_map[coord]
             return tensor
 
         # Handle offset
