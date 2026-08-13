@@ -836,7 +836,7 @@ class Population(BasePopulation):
                             section.get_shape().get_elements()):
                         anchor = section_mapping.anchors[i]
                         coord = halco.LogicalNeuronOnDLS(
-                            self._neuron_structure.compartments, anchor[1],
+                            self._neuron_structure.compartments, anchor[2],
                         )
                         comp = grenade.common.CompartmentOnNeuron()
                         nrn_configs = {comp: []}
@@ -903,7 +903,7 @@ class Population(BasePopulation):
                             section.get_shape().get_elements()):
                         anchor = section_mapping.anchors[i]
                         coord = halco.LogicalNeuronOnDLS(
-                            self._neuron_structure.compartments, anchor[1],
+                            self._neuron_structure.compartments, anchor[2],
                         )
                         comp = grenade.common.CompartmentOnNeuron()
                         configs = {comp: []}

@@ -535,7 +535,7 @@ class AELIF(Population):
                                     element.value[0]]
                                 coord = halco.LogicalNeuronOnDLS(
                                     self._neuron_structure.compartments,
-                                    anchor[1])
+                                    anchor[2])
                                 tensor[element.value[0]] = coord_map[coord]
             return tensor
 
